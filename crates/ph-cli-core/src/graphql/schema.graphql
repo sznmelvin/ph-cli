@@ -1,0 +1,178 @@
+# Product Hunt GraphQL Schema (minimal subset for ph-cli)
+#
+# This schema covers the types and fields used by ph-cli queries.
+# To update: run `scripts/update-schema.sh` with a valid access token.
+#
+# Based on Product Hunt API v2 documentation:
+# https://api.producthunt.com/v2/docs
+
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type Query {
+  posts(topic: String, postedAfter: String, order: PostOrder, first: Int, after: String): PostConnection
+  post(id: ID!): Post
+  search(query: String!, first: Int): SearchResultConnection
+  topics(first: Int): TopicConnection
+  user(id: ID): User
+  viewer: User
+}
+
+type Mutation {
+  # Note: PH API v2 does not expose vote/comment mutations publicly.
+  # Only goalCheer, userFollow, and goal-related mutations are available.
+}
+
+enum PostOrder {
+  RANKING
+  VOTES
+  COMMENTS
+  CREATED_AT
+}
+
+type PostConnection {
+  edges: [PostEdge]
+  pageInfo: PageInfo
+}
+
+type PostEdge {
+  node: Post
+  cursor: String
+}
+
+type PageInfo {
+  hasNextPage: Boolean
+  endCursor: String
+}
+
+type Post {
+  id: ID!
+  name: String!
+  tagline: String!
+  description: String
+  url: String!
+  redirectUrl: String
+  votesCount: Int!
+  commentsCount: Int!
+  featuredAt: String
+  createdAt: String!
+  website: String
+  thumbnail: Media
+  screenshotUrl: String @deprecated(reason: "Use media instead")
+  topics(first: Int): TopicConnection
+  makers(first: Int): UserConnection
+  media: MediaConnection
+}
+
+type Media {
+  id: ID
+  original: String
+  url: String
+  type: String
+}
+
+type MediaConnection {
+  edges: [MediaEdge]
+}
+
+type MediaEdge {
+  node: Media
+}
+
+type TopicConnection {
+  edges: [TopicEdge]
+}
+
+type TopicEdge {
+  node: Topic
+}
+
+type Topic {
+  id: ID!
+  name: String!
+  slug: String!
+}
+
+type UserConnection {
+  edges: [UserEdge]
+}
+
+type UserEdge {
+  node: User
+}
+
+type User {
+  id: ID!
+  name: String!
+  username: String!
+  headline: String
+  url: String!
+  image: String
+  twitterUsername: String
+  websiteUrl: String
+  profileUrl: String
+  imageUrl: String
+  posts(first: Int): PostConnection
+  followers: UserConnection
+  following: UserConnection
+}
+
+type SearchResultConnection {
+  edges: [SearchResultEdge]
+}
+
+type SearchResultEdge {
+  node: SearchResult
+}
+
+union SearchResult = Post | User
+
+type CreateVoteInput {
+  post_id: ID!
+}
+
+type CreateVotePayload {
+  vote: Vote
+}
+
+type Vote {
+  id: ID!
+  createdAt: String!
+}
+
+type DeleteVoteInput {
+  id: ID!
+}
+
+type DeleteVotePayload {
+  deletedId: ID
+}
+
+type CreateCommentInput {
+  post_id: ID!
+  body: String!
+  parent_id: ID
+}
+
+type CreateCommentPayload {
+  comment: Comment
+}
+
+type Comment {
+  id: ID!
+  body: String!
+  createdAt: String!
+  votes: Int!
+  user: User!
+  childComments(first: Int): CommentConnection
+}
+
+type CommentConnection {
+  edges: [CommentEdge]
+}
+
+type CommentEdge {
+  node: Comment
+}

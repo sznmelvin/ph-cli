@@ -1,0 +1,141 @@
+# Product Hunt GraphQL Queries and Mutations
+# Based on the actual PH API v2 schema
+# Note: PH API has a max complexity limit of 500,000
+
+# ─── Queries ───────────────────────────────────────────────────────────────
+
+query GetTodaysPosts($first: Int, $after: String) {
+  posts(order: RANKING, first: $first, after: $after) {
+    edges {
+      node {
+        id
+        name
+        tagline
+        description
+        url
+        votesCount
+        commentsCount
+        featuredAt
+        createdAt
+        website
+        thumbnail {
+          url
+        }
+        topics {
+          edges {
+            node {
+              id
+              name
+              slug
+            }
+          }
+        }
+        makers {
+          id
+          name
+          username
+          headline
+          profileImage
+        }
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+query GetPost($id: ID!, $commentAfter: String) {
+  post(id: $id) {
+    id
+    name
+    tagline
+    description
+    url
+    votesCount
+    commentsCount
+    featuredAt
+    createdAt
+    website
+    thumbnail {
+      url
+    }
+    media {
+      url
+    }
+    topics {
+      edges {
+        node {
+          id
+          name
+          slug
+        }
+      }
+    }
+    makers {
+      id
+      name
+      username
+      headline
+      profileImage
+    }
+    user {
+      id
+      name
+      username
+      headline
+      profileImage
+    }
+    comments(first: 10, after: $commentAfter) {
+      edges {
+        node {
+          id
+          body
+          createdAt
+          votesCount
+          user {
+            id
+            name
+            username
+            headline
+            profileImage
+          }
+          replies(first: 3) {
+            edges {
+              node {
+                id
+                body
+                createdAt
+                votesCount
+                user {
+                  id
+                  name
+                  username
+                  headline
+                  profileImage
+                }
+              }
+            }
+          }
+        }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}
+
+query GetTopics($first: Int) {
+  topics(first: $first) {
+    edges {
+      node {
+        id
+        name
+        slug
+      }
+    }
+  }
+}
