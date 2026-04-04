@@ -72,7 +72,7 @@ ph post <id>
 
 Just run `ph` to launch the interactive terminal UI:
 
-![ph-cli demo](./demo-image.png)
+![ph-cli demo](./demonstrations/demo-image.png)
 
 #### Keybindings
 

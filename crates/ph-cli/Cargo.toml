@@ -13,7 +13,7 @@ name = "ph"
 path = "src/main.rs"
 
 [dependencies]
-ph-cli-core = { path = "../ph-cli-core" }
+ph-cli-core = { path = "../ph-cli-core", version = "0.1" }
 ratatui.workspace = true
 crossterm.workspace = true
 ratatui-image = { version = "5", features = ["crossterm"] }
