@@ -7,8 +7,8 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 license = "MIT"
-repository = "https://github.com/melvin/ph-cli"
-homepage = "https://github.com/melvin/ph-cli"
+repository = "https://github.com/sznmelvin/ph-cli"
+homepage = "https://github.com/sznmelvin/ph-cli"
 description = "A blazing-fast CLI & TUI for Product Hunt"
 
 [workspace.dependencies]

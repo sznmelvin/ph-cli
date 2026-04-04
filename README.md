@@ -27,7 +27,7 @@ cargo install ph-cli
 ### From source
 
 ```bash
-git clone https://github.com/melvin/ph-cli.git
+git clone https://github.com/sznmelvin/ph-cli.git
 cd ph-cli
 cargo install --path crates/ph-cli
 ```
@@ -231,7 +231,7 @@ ph-cli/
 
 ```bash
 # Clone and build
-git clone https://github.com/melvin/ph-cli.git
+git clone https://github.com/sznmelvin/ph-cli.git
 cd ph-cli
 cargo build
 
