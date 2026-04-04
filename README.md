@@ -1,6 +1,6 @@
 # ph-cli
-
-[![Crates.io](https://img.shields.io/crates/v/ph-cli.svg)](https://crates.io/crates/ph-cli) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+<!--[![Crates.io](https://img.shields.io/crates/v/ph-cli.svg)](https://crates.io/crates/ph-cli)-->
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A blazing-fast, lightweight CLI + TUI for **Product Hunt**. Browse today's launches, search products and makers, and view post details with comment threads - all from your terminal.
 
@@ -18,11 +18,11 @@ Built with [ratatui](https://github.com/ratatui-org/ratatui), [tokio](https://to
 
 ## Installation
 
-### From crates.io
+<!--### From crates.io
 
 ```bash
 cargo install ph-cli
-```
+```-->
 
 ### From source
 
