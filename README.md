@@ -18,11 +18,11 @@ Built with [ratatui](https://github.com/ratatui-org/ratatui), [tokio](https://to
 
 ## Installation
 
-<!--### From crates.io
+### From crates.io
 
 ```bash
 cargo install ph-cli
-```-->
+```
 
 ### From source
 
